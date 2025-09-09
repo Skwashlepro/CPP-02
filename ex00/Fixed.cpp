@@ -6,7 +6,7 @@
 /*   By: luctan <luctan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 16:45:12 by luctan            #+#    #+#             */
-/*   Updated: 2025/09/08 18:30:27 by luctan           ###   ########.fr       */
+/*   Updated: 2025/09/09 18:56:34 by luctan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,6 @@ Fixed::~Fixed() {
 	std::cout << "Destructor called" << std::endl;
 }
 
-Fixed::Fixed(const int i)
-
 Fixed::Fixed(const Fixed& other){
 	std::cout << "Copy constructor called" << std::endl;
 	this->f_point = other.f_point;
@@ -31,6 +29,8 @@ Fixed::Fixed(const Fixed& other){
 
 Fixed& Fixed::operator=(const Fixed& other) {
 	std::cout << "Copy assignment operator called" << std::endl;
+	if (this != &other)
+		this->f_point = other.getRawBits();
 	return *this;
 }
 

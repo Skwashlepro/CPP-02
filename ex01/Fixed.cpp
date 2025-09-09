@@ -6,7 +6,7 @@
 /*   By: luctan <luctan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 16:45:12 by luctan            #+#    #+#             */
-/*   Updated: 2025/09/08 18:24:09 by luctan           ###   ########.fr       */
+/*   Updated: 2025/09/09 20:43:37 by luctan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,10 @@
 Fixed::Fixed(): f_point(0) {
 	std::cout << "Default constructor called" << std::endl;
 }
+
+Fixed::Fixed(const int i){}
+
+Fixed::Fixed(const float fp){}
 
 Fixed::~Fixed() {
 	std::cout << "Destructor called" << std::endl;
