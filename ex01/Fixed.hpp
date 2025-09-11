@@ -6,7 +6,7 @@
 /*   By: luctan <luctan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 16:37:33 by luctan            #+#    #+#             */
-/*   Updated: 2025/09/09 20:41:54 by luctan           ###   ########.fr       */
+/*   Updated: 2025/09/11 17:14:50 by luctan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ private:
 public:
 	Fixed();
 	Fixed(const int i);
-	Fixed(const float fp);
+	Fixed(const float flp);
 	Fixed(const Fixed& other);
 	Fixed& operator=(const Fixed& other);
 	~Fixed();
