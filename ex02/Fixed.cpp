@@ -6,7 +6,7 @@
 /*   By: luctan <luctan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 16:45:12 by luctan            #+#    #+#             */
-/*   Updated: 2025/09/11 18:57:07 by luctan           ###   ########.fr       */
+/*   Updated: 2025/09/16 15:52:27 by luctan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,14 +65,14 @@ bool	Fixed::operator<=(const Fixed& other) const{
 Fixed 	Fixed::operator*(const Fixed& other) const{
 	Fixed	r;
 	int64_t tmp = static_cast<int64_t>(this->f_point) * static_cast<int64_t>(other.f_point);
-	r.setRawBits(int(tmp >> lit));
+	r.setRawBits(static_cast<int>(tmp >> lit));
 	return r;
 }
 
 Fixed 	Fixed::operator/(const Fixed& other) const{
 	Fixed	r;
 	int64_t tmp = (static_cast<int64_t>(this->f_point) << lit) / (int64_t)other.f_point;
-	r.setRawBits(int(tmp));
+	r.setRawBits(static_cast<int>(tmp));
 	return r;
 }
 
@@ -87,6 +87,45 @@ Fixed Fixed::operator-(const Fixed& other) const{
 	r.setRawBits(this->f_point - other.f_point);
 	return r;
 }
+
+const Fixed&	Fixed::min(const Fixed& a, const Fixed& b){
+	return ((a.f_point < b.f_point) ? a : b);
+}
+
+const Fixed&	Fixed::max(const Fixed& a, const Fixed& b){
+	return ((a.f_point > b.f_point) ? a : b);
+}
+
+Fixed&	Fixed::min(Fixed& a, Fixed& b){
+	return ((a.f_point < b.f_point) ? a : b);
+}
+
+Fixed&	Fixed::max(Fixed& a, Fixed& b){
+	return ((a.f_point > b.f_point) ? a : b);
+}
+
+Fixed& Fixed::operator++(){
+	this->f_point += 1;
+	return *this;
+}
+
+Fixed Fixed::operator++(int){
+	Fixed	tmp(*this);
+	this->f_point += 1;
+	return tmp;
+}
+
+Fixed& Fixed::operator--(){
+	this->f_point -= 1;
+	return *this;
+}
+
+Fixed Fixed::operator--(int){
+	Fixed	tmp(*this);
+	this->f_point -= 1;
+	return tmp;
+}
+
 
 int	Fixed::getRawBits(void) const{
 	return this->f_point;

@@ -6,7 +6,7 @@
 /*   By: luctan <luctan@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 16:37:33 by luctan            #+#    #+#             */
-/*   Updated: 2025/09/11 18:36:40 by luctan           ###   ########.fr       */
+/*   Updated: 2025/09/16 15:38:56 by luctan           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,18 @@ public:
 	Fixed(const Fixed& other);
 
 	Fixed& operator=(const Fixed& other);
+	static const Fixed&	min(const Fixed& a, const Fixed& b);
+	static Fixed&	min(Fixed& a, Fixed& b);
+	static const Fixed&	max(const Fixed& a, const Fixed& b);
+	static Fixed&	max(Fixed& a, Fixed& b);
 	Fixed operator*(const Fixed& other) const;
 	Fixed operator+(const Fixed& other) const;
 	Fixed operator-(const Fixed& other) const;
 	Fixed operator/(const Fixed& other) const;
+	Fixed& operator++();
+	Fixed operator++(int);
+	Fixed& operator--();
+	Fixed operator--(int);
 	bool	operator>(const Fixed& other) const;
 	bool	operator<(const Fixed& other) const;
 	bool	operator==(const Fixed& other) const;
